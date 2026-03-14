@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>SOMALILAND CALCULATOR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <div class="sidebar-top">
+          <button id="sidebarToggle" class="collapse-btn" aria-expanded="true" aria-label="Toggle sidebar">☰</button>
+          <div class="brand">
+            <h1>SOMALILAND</h1>
+            <small>Calculator</small>
+          </div>
+        </div>
+        <nav class="nav" role="navigation" aria-label="Calculator sections">
+          <ul>
+            <li><button class="nav-btn active" data-panel="home"><span class="nav-icon">🏠</span><span>Dashboard</span></button></li>
+            <li><button class="nav-btn" data-panel="age"><span class="nav-icon">🎂</span><span>Age Calculator</span></button></li>
+            <li><button class="nav-btn" data-panel="bmi"><span class="nav-icon">⚖️</span><span>BMI Calculator</span></button></li>
+            <li><button class="nav-btn" data-panel="datediff"><span class="nav-icon">📅</span><span>Date Difference</span></button></li>
+            <li><button class="nav-btn" data-panel="future"><span class="nav-icon">🔧</span><span>More tools</span></button></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="main-area">
+        <header class="site-header">
+          <div class="header-left">
+            <h2>SOMALILAND CALCULATOR</h2>
+          </div>
+          <div class="header-right">
+            <button id="themeToggleBtn" class="theme-btn" aria-pressed="false">Toggle theme</button>
+          </div>
+        </header>
+
+        <main class="content" id="content" tabindex="0">
+          <!-- Dashboard -->
+          <section class="panel" data-panel="home">
+            <h3><span class="panel-icon">🏠</span> Welcome</h3>
+            <p class="lead">Choose a tool from the left to begin. This simple suite includes Age, BMI, and Date Difference calculators with responsive layout and accessibility support.</p>
+            <div class="cards">
+              <div class="card">
+                <h4><span class="card-icon">🎂</span> Age Calculator</h4>
+                <p>Calculate age from date of birth.</p>
+              </div>
+              <div class="card">
+                <h4><span class="card-icon">⚖️</span> BMI Calculator</h4>
+                <p>Body Mass Index with unit toggle.</p>
+              </div>
+              <div class="card">
+                <h4><span class="card-icon">📅</span> Date Difference</h4>
+                <p>Days/Months/Years between two dates.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Age Calculator -->
+          <section class="panel" data-panel="age" hidden>
+            <h3><span class="panel-icon">🎂</span> Age Calculator</h3>
+            <div class="card form-card">
+              <label for="dob">Date of birth</label>
+              <input id="dob" type="date" max="9999-12-31">
+              <div class="actions">
+                <button id="ageCalcBtn" class="btn primary">Calculate Age</button>
+                <button id="ageResetBtn" class="btn">Reset</button>
+              </div>
+              <div id="ageError" class="error" aria-live="polite"></div>
+              <div class="results" id="ageResults" aria-live="polite"></div>
+              <div class="result-actions">
+                <button class="btn" id="ageCopyBtn">Copy Result</button>
+                <button class="btn" id="ageSaveBtn">Save to History</button>
+              </div>
+              <h4 class="history-title">History <button class="btn tiny clear-history" data-calc="age">Clear</button></h4>
+              <ul id="ageHistory" class="calc-history" aria-live="polite"></ul>
+            </div>
+          </section>
+
+          <!-- BMI Calculator -->
+          <section class="panel" data-panel="bmi" hidden>
+            <h3><span class="panel-icon">⚖️</span> BMI Calculator</h3>
+            <div class="card form-card">
+              <div class="row">
+                <label>Height units</label>
+                <select id="heightUnit">
+                  <option value="cm">Centimeters (cm)</option>
+                  <option value="imperial">Feet & Inches</option>
+                </select>
+              </div>
+              <div id="heightCmRow" class="row">
+                <label for="heightCm">Height (cm)</label>
+                <input id="heightCm" type="number" inputmode="decimal" min="0">
+              </div>
+              <div id="heightImpRow" class="row" hidden>
+                <label>Height (ft / in)</label>
+                <div class="inline-inputs">
+                  <input id="heightFt" type="number" min="0" placeholder="ft">
+                  <input id="heightIn" type="number" min="0" placeholder="in">
+                </div>
+              </div>
+              <div class="row">
+                <label for="weightKg">Weight (kg)</label>
+                <input id="weightKg" type="number" inputmode="decimal" min="0">
+              </div>
+              <div class="actions">
+                <button id="bmiCalcBtn" class="btn primary">Calculate BMI</button>
+                <button id="bmiResetBtn" class="btn">Reset</button>
+              </div>
+              <div id="bmiError" class="error" aria-live="polite"></div>
+              <div class="results" id="bmiResults" aria-live="polite"></div>
+            <div class="result-actions">
+              <button class="btn" id="bmiCopyBtn">Copy Result</button>
+              <button class="btn" id="bmiSaveBtn">Save to History</button>
+            </div>
+            <h4 class="history-title">History <button class="btn tiny clear-history" data-calc="bmi">Clear</button></h4>
+            <ul id="bmiHistory" class="calc-history" aria-live="polite"></ul>
+            </div>
+            <div class="card status-card">
+              <div class="status-bar" id="bmiStatusBar">
+                <div class="status-fill" id="bmiStatusFill"></div>
+              </div>
+              <div class="status-labels">
+                <small>Under</small><small>Normal</small><small>Over</small><small>Obese</small>
+              </div>
+            </div>
+          </section>
+
+          <!-- Date Difference -->
+          <section class="panel" data-panel="datediff" hidden>
+            <h3><span class="panel-icon">📅</span> Date Difference</h3>
+            <div class="card form-card">
+              <div class="row">
+                <label for="startDate">Start date</label>
+                <input id="startDate" type="date">
+              </div>
+              <div class="row">
+                <label for="endDate">End date</label>
+                <input id="endDate" type="date">
+              </div>
+              <div class="actions">
+                <button id="dateDiffBtn" class="btn primary">Calculate</button>
+                <button id="dateResetBtn" class="btn">Reset</button>
+              </div>
+              <div id="dateError" class="error" aria-live="polite"></div>
+              <div class="results" id="dateResults" aria-live="polite"></div>
+            <div class="result-actions">
+              <button class="btn" id="dateCopyBtn">Copy Result</button>
+              <button class="btn" id="dateSaveBtn">Save to History</button>
+            </div>
+            <h4 class="history-title">History <button class="btn tiny clear-history" data-calc="date">Clear</button></h4>
+            <ul id="dateHistory" class="calc-history" aria-live="polite"></ul>
+            </div>
+          </section>
+
+          <section class="panel" data-panel="future" hidden>
+            <h3>More tools</h3>
+            <p>Coming soon — placeholder for future calculator tools.</p>
+          </section>
+        </main>
+
+        <footer class="snm-footer" role="contentinfo">
+          <span class="visually-hidden">Flag colours of Somaliland</span>
+          <div class="flag" aria-hidden="true">
+            <div class="stripe green"></div>
+            <div class="stripe white"><span class="star">★</span></div>
+            <div class="stripe red"></div>
+          </div>
+          <div class="footer-note">© SOMALILAND CALCULATOR</div>
+        </footer>
+      </div>
+    </div>
+
+    <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
