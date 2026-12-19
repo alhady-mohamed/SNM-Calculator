@@ -1,4 +1,4 @@
-# SNM CALCULATOR
+# SOMALILAND CALCULATOR
 
 A small, responsive, accessible calculator web app.
 
@@ -12,7 +12,7 @@ Features
 - Footer uses Somaliland flag colours: `#006D21`, `#FFFFFF`, `#DF0000` and a centered black star
 
 Run locally
-1. Open `snm-calculator/index.html` in your browser (no server required).
+1. Open `Somaliland-calculator/index.html` in your browser (no server required).
 
 Keyboard shortcuts
 - `0-9` : number entry
